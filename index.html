@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SerenitySphere | Personalized Mental Wellness For Everyone</title>
+    <meta name="description" content="Connect with licensed therapists, expert-led courses, and AI-powered wellness plans.">
+
+    <!-- Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons: Phosphor Icons (Lightweight via CDN) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #4F6BFF;
+            --primary-hover: #3e54d6;
+            --secondary: #8B7DFF;
+            --accent: #6FD3C1;
+            --bg: #F8FAFC;
+            --dark: #101828;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --light-blue: #EAF2FF;
+            --success: #2EB67D;
+            --white: #ffffff;
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 12px;
+            --radius-lg: 24px;
+            --font-heading: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; border-radius: var(--radius-md); }
+        button { cursor: pointer; border: none; font-family: inherit; }
+
+        /* --- UTILITY CLASSES --- */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-2 { gap: 8px; }
+        .gap-4 { gap: 16px; }
+        .gap-6 { gap: 24px; }
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+        .text-center { text-align: center; }
+        .text-primary { color: var(--primary); }
+        .hidden { display: none !important; }
+        .mt-4 { margin-top: 16px; }
+        .mb-4 { margin-bottom: 16px; }
+        .py-12 { padding-top: 48px; padding-bottom: 48px; }
+        .py-20 { padding-top: 80px; padding-bottom: 80px; }
+
+        /* --- COMPONENTS --- */
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(79, 107, 255, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79, 107, 255, 0.4); }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--light-blue);
+        }
+        .btn-secondary:hover { background: var(--light-blue); }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-main);
+        }
+        .btn-outline:hover { border-color: var(--dark); }
+
+        /* Cards */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-lg);
+        }
+
+        /* Badge */
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-blue { background: var(--light-blue); color: var(--primary); }
+        .badge-green { background: #d1fae5; color: var(--success); }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-muted);
+            position: relative;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--primary); }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        .mobile-toggle { display: none; font-size: 1.5rem; color: var(--dark); }
+
+        /* --- VIEWS --- */
+        main { margin-top: 80px; min-height: calc(100vh - 80px - 300px); }
+        .view-section { display: none; animation: fadeIn 0.5s ease; }
+        .view-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Animated Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+            animation: float 10s infinite alternate;
+        }
+        .blob-1 { width: 400px; height: 400px; background: var(--primary); top: -100px; right: -100px; }
+        .blob-2 { width: 300px; height: 300px; background: var(--secondary); bottom: 50px; left: -50px; animation-delay: 2s; }
+        .blob-3 { width: 200px; height: 200px; background: var(--accent); top: 40%; left: 40%; animation-duration: 15s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 50px); }
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+        .hero-sub {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+        
+        /* Hero Dashboard Mockup Animation */
+        .dashboard-mockup {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 4/3;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(0,0,0,0.05);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .mock-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .mock-chart {
+            height: 120px;
+            background: linear-gradient(180deg, rgba(79, 107, 255, 0.1), transparent);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding-bottom: 10px;
+        }
+        .bar { width: 12px; background: var(--primary); border-radius: 4px 4px 0 0; animation: growBar 2s infinite alternate; }
+        .bar:nth-child(2) { animation-delay: 0.2s; opacity: 0.7; height: 60%; }
+        .bar:nth-child(3) { animation-delay: 0.4s; height: 80%; }
+        .bar:nth-child(4) { animation-delay: 0.1s; opacity: 0.6; height: 40%; }
+        .bar:nth-child(5) { animation-delay: 0.3s; height: 90%; }
+
+        @keyframes growBar {
+            from { transform: scaleY(0.8); }
+            to { transform: scaleY(1.1); }
+        }
+        .mock-cards { display: flex; gap: 10px; }
+        .mock-card { flex: 1; height: 80px; background: var(--bg); border-radius: 8px; }
+        .floating-action {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: white;
+            padding: 15px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+        .stat-num { font-size: 2.5rem; font-weight: 700; color: var(--primary); display: block; }
+        .stat-label { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Marketplace Grids */
+        .filter-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            height: fit-content;
+        }
+        .filter-group { margin-bottom: 24px; }
+        .filter-title { font-weight: 600; margin-bottom: 12px; display: block; }
+        .checkbox-label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--text-muted); font-size: 0.9rem; cursor: pointer; }
+        
+        .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+        
+        /* Therapist Card */
+        .therapist-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+        .therapist-img { height: 200px; width: 100%; object-fit: cover; }
+        .therapist-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .therapist-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+        .therapist-spec { color: var(--primary); font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; }
+        .therapist-meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; display: flex; gap: 12px; }
+        .rating { color: #F59E0B; display: flex; align-items: center; gap: 4px; font-weight: 600; }
+        
+        /* Course Card */
+        .course-card { padding: 0; overflow: hidden; }
+        .course-thumb { height: 160px; background: #ddd; position: relative; }
+        .course-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .course-body { padding: 20px; }
+        .course-cat { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .course-title { font-size: 1.1rem; font-weight: 700; margin: 8px 0; line-height: 1.4; }
+        .course-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 16px; }
+        .price { font-weight: 700; color: var(--dark); }
+
+        /* Dashboard */
+        .dashboard-layout { display: flex; gap: 24px; height: calc(100vh - 100px); }
+        .dash-sidebar { width: 250px; background: white; border-radius: var(--radius-lg); padding: 20px; }
+        .dash-nav-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; color: var(--text-muted); margin-bottom: 4px; transition: var(--transition); }
+        .dash-nav-item:hover, .dash-nav-item.active { background: var(--light-blue); color: var(--primary); font-weight: 600; }
+        .dash-main { flex: 1; display: flex; flex-direction: column; gap: 24px; overflow-y: auto; padding-right: 4px; }
+        .dash-header { display: flex; justify-content: space-between; align-items: center; background: white; padding: 20px; border-radius: var(--radius-lg); }
+        .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+
+        /* Mood Tracker Chart */
+        .mood-chart { display: flex; align-items: flex-end; justify-content: space-between; height: 150px; padding-top: 20px; }
+        .mood-col { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 10%; }
+        .mood-bar { width: 100%; background: var(--accent); border-radius: 4px; opacity: 0.8; transition: height 1s; }
+
+        /* Pricing */
+        .pricing-card { border: 1px solid rgba(0,0,0,0.05); text-align: center; }
+        .price-tag { font-size: 3rem; font-weight: 800; color: var(--dark); margin: 20px 0; }
+        .price-period { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+        .feature-list li { margin-bottom: 12px; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .pricing-card.popular { border: 2px solid var(--primary); position: relative; background: linear-gradient(180deg, rgba(79,107,255,0.03), transparent); }
+        .pop-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+
+        /* Forms & Modals */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 2000;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .modal-overlay.open { opacity: 1; pointer-events: all; }
+        .modal { background: white; width: 90%; max-width: 500px; border-radius: var(--radius-lg); padding: 32px; transform: translateY(20px); transition: transform 0.3s; position: relative; }
+        .modal-overlay.open .modal { transform: translateY(0); }
+        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; }
+        
+        .input-field { width: 100%; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 16px; font-family: inherit; }
+        .input-field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,107,255,0.1); }
+
+        /* Toast */
+        .toast { position: fixed; bottom: 24px; right: 24px; background: var(--dark); color: white; padding: 12px 24px; border-radius: 8px; z-index: 3000; transform: translateY(100px); transition: transform 0.3s; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-lg); }
+        .toast.show { transform: translateY(0); }
+
+        /* Footer */
+        footer { background: white; border-top: 1px solid #eee; padding: 80px 0 30px; margin-top: 80px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+        .footer-logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 16px; display: block; }
+        .footer-col h4 { margin-bottom: 24px; font-size: 1.1rem; }
+        .footer-col ul li { margin-bottom: 12px; color: var(--text-muted); }
+        .footer-col ul li:hover { color: var(--primary); cursor: pointer; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .grid-cols-4 { grid-template-columns: repeat(2, 1fr); }
+            .hero-title { font-size: 2.5rem; }
+            .dashboard-layout { flex-direction: column; height: auto; }
+            .dash-sidebar { width: 100%; }
+            .dash-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simplified for demo, ideally burger menu */
+            .mobile-toggle { display: block; }
+            .grid-cols-2, .grid-cols-3 { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .hero-content { margin-top: 40px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .filter-sidebar { width: 100%; margin-bottom: 24px; }
+            .marketplace-layout { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- NAVIGATION --- -->
+    <header>
+        <div class="container flex justify-between items-center" style="width: 100%;">
+            <a href="#" class="nav-logo" onclick="app.navigate('home')">
+                <i class="ph-fill ph-heart-beat"></i> SerenitySphere
+            </a>
+            <nav class="nav-links">
+                <a href="#" class="nav-link active" onclick="app.navigate('home')">Home</a>
+                <a href="#" class="nav-link" onclick="app.navigate('therapists')">Find Therapist</a>
+                <a href="#" class="nav-link" onclick="app.navigate('courses')">Courses</a>
+                <a href="#" class="nav-link" onclick="app.navigate('pricing')">Pricing</a>
+                <a href="#" class="nav-link" onclick="app.navigate('community')">Community</a>
+                <a href="#" class="nav-link" onclick="app.navigate('resources')">Resources</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="#" onclick="app.openModal('login')" class="nav-link hidden-mobile">Login</a>
+                <button onclick="app.navigate('therapists')" class="btn btn-primary">Get Started</button>
+                <i class="ph ph-list mobile-toggle" onclick="app.toggleMobileMenu()"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- --- HOME VIEW --- -->
+        <section id="view-home" class="view-section active">
+            <div class="container">
+                <div class="hero flex justify-between items-center">
+                    <div class="blob blob-1"></div>
+                    <div class="blob blob-2"></div>
+                    <div class="blob blob-3"></div>
+
+                    <div class="hero-content">
+                        <span class="badge badge-blue mb-4">AI-Powered Wellness Platform</span>
+                        <h1 class="hero-title">Better Mental Health Starts Today</h1>
+                        <p class="hero-sub">Connect with licensed therapists, expert-led courses, personalized wellness plans, and AI-powered recommendations designed to help you thrive.</p>
+                        <div class="flex gap-4" style="flex-wrap: wrap;">
+                            <button onclick="app.navigate('therapists')" class="btn btn-primary">Find A Therapist</button>
+                            <button onclick="app.playDemo()" class="btn btn-outline"><i class="ph-fill ph-play-circle"></i> Watch Demo</button>
+                        </div>
+                        <div class="flex gap-6 mt-4 items-center" style="font-size: 0.85rem; color: var(--text-muted);">
+                            <span class="flex items-center gap-2"><i class="ph-fill ph-shield-check text-success"></i> HIPAA Ready</span>
+                            <span class="flex items-center gap-2"><i class="ph-fill ph-lock-key text-primary"></i> Secure Data</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-mockup">
+                        <div class="mock-header">
+                            <div style="width: 40px; height: 40px; background: #f1f5f9; border-radius: 50%;"></div>
+                            <div style="width: 100px; height: 10px; background: #f1f5f9; border-radius: 4px;"></div>
+                        </div>
+                        <div class="mock-chart">
+                            <div class="bar" style="height: 50%;"></div>
+                            <div class="bar" style="height: 70%;"></div>
+                            <div class="bar" style="height: 60%;"></div>
+                            <div class="bar" style="height: 80%;"></div>
+                            <div class="bar" style="height: 65%;"></div>
+                        </div>
+                        <div class="mock-cards">
+                            <div class="mock-card"></div>
+                            <div class="mock-card"></div>
+                        </div>
+                        <div class="floating-action">
+                            <div style="width: 30px; height: 30px; background: #d1fae5; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i class="ph-fill ph-check text-success"></i></div>
+                            <div>
+                                <div style="font-size: 0.8rem; font-weight: 700;">Wellness Score</div>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">+12% this week</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-num">50k+</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num">2.5k+</span>
+                        <span class="stat-label">Licensed Therapists</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num">98%</span>
+                        <span class="stat-label">Client Satisfaction</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num">4.9/5</span>
+                        <span class="stat-label">App Store Rating</span>
+                    </div>
+                </div>
+
+                <!-- AI Matching Teaser -->
+                <div class="py-20 text-center">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Find Your Perfect Match</h2>
+                    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 32px;">Our AI-driven engine analyzes your personality, preferences, and goals to connect you with the ideal therapist or wellness path.</p>
+                    <button onclick="app.startMatching()" class="btn btn-secondary">Start AI Assessment</button>
+                </div>
+
+                <!-- Featured Courses Preview -->
+                <div class="py-12">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2>Popular Courses</h2>
+                        <a href="#" onclick="app.navigate('courses')" class="text-primary" style="font-weight: 600;">View All <i class="ph-bold ph-arrow-right"></i></a>
+                    </div>
+                    <div class="grid grid-cols-3" id="home-courses-grid">
+                        <!-- JS injected -->
+                    </div>
+                </div>
+
+                <!-- Testimonials -->
+                <div class="py-12">
+                    <h2 class="text-center mb-4">Stories of Hope</h2>
+                    <div class="grid grid-cols-2 gap-6" id="home-testimonials-grid">
+                        <!-- JS injected -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- THERAPISTS VIEW --- -->
+        <section id="view-therapists" class="view-section">
+            <div class="container py-12">
+                <div class="text-center mb-4">
+                    <h1>Find Your Therapist</h1>
+                    <p class="text-muted">Licensed professionals ready to support your journey.</p>
+                </div>
+
+                <div class="flex gap-6 marketplace-layout" style="flex-wrap: wrap;">
+                    <!-- Sidebar Filters -->
+                    <aside class="filter-sidebar">
+                        <div class="filter-group">
+                            <span class="filter-title">Specialty</span>
+                            <label class="checkbox-label"><input type="checkbox"> Anxiety</label>
+                            <label class="checkbox-label"><input type="checkbox"> Depression</label>
+                            <label class="checkbox-label"><input type="checkbox"> Trauma</label>
+                            <label class="checkbox-label"><input type="checkbox"> Relationship</label>
+                        </div>
+                        <div class="filter-group">
+                            <span class="filter-title">Availability</span>
+                            <label class="checkbox-label"><input type="checkbox"> Today</label>
+                            <label class="checkbox-label"><input type="checkbox"> This Week</label>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="app.renderTherapists()">Apply Filters</button>
+                    </aside>
+
+                    <!-- Grid -->
+                    <div style="flex: 1;">
+                        <div class="item-grid" id="therapist-grid">
+                            <!-- JS Injected -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- THERAPIST DETAIL VIEW --- -->
+        <section id="view-therapist-detail" class="view-section">
+            <div class="container py-12">
+                <button onclick="app.navigate('therapists')" class="btn btn-outline mb-4"><i class="ph-bold ph-arrow-left"></i> Back to Directory</button>
+                <div class="glass-panel p-6" id="therapist-detail-content">
+                    <!-- JS Injected -->
+                </div>
+            </div>
+        </section>
+
+        <!-- --- BOOKING FLOW VIEW --- -->
+        <section id="view-booking" class="view-section">
+            <div class="container py-12 flex justify-center">
+                <div class="card" style="width: 100%; max-width: 600px;">
+                    <h2 class="mb-4 text-center">Book Your Session</h2>
+                    
+                    <!-- Step 1: Type -->
+                    <div id="booking-step-1" class="booking-step">
+                        <h4 class="mb-4">Select Session Type</h4>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="card text-center" style="border: 2px solid var(--primary); background: var(--light-blue);" onclick="app.bookingSelectType(this, 'Video')">
+                                <i class="ph-fill ph-video-camera" style="font-size: 2rem; color: var(--primary);"></i>
+                                <div style="font-weight: 600;">Video Call</div>
+                            </div>
+                            <div class="card text-center" onclick="app.bookingSelectType(this, 'Chat')">
+                                <i class="ph-fill ph-chat-circle-text" style="font-size: 2rem;"></i>
+                                <div style="font-weight: 600;">Live Chat</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Time -->
+                    <div id="booking-step-2" class="booking-step hidden">
+                        <h4 class="mb-4">Select Date & Time</h4>
+                        <div class="flex gap-2 mb-4 overflow-x-auto" style="padding-bottom: 8px;">
+                            <!-- JS Dates -->
+                            <button class="btn btn-outline">Mon 12</button>
+                            <button class="btn btn-primary">Tue 13</button>
+                            <button class="btn btn-outline">Wed 14</button>
+                            <button class="btn btn-outline">Thu 15</button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button class="btn btn-secondary" onclick="app.confirmBooking()">09:00 AM</button>
+                            <button class="btn btn-secondary" onclick="app.confirmBooking()">11:00 AM</button>
+                            <button class="btn btn-secondary" onclick="app.confirmBooking()">02:00 PM</button>
+                            <button class="btn btn-secondary" onclick="app.confirmBooking()">04:30 PM</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- COURSES VIEW --- -->
+        <section id="view-courses" class="view-section">
+            <div class="container py-12">
+                <h1 class="mb-4 text-center">Wellness Academy</h1>
+                <div class="flex justify-center gap-4 mb-6">
+                    <button class="btn btn-primary">All</button>
+                    <button class="btn btn-outline">Mental Health</button>
+                    <button class="btn btn-outline">Mindfulness</button>
+                    <button class="btn btn-outline">Leadership</button>
+                </div>
+                <div class="item-grid" id="courses-grid">
+                    <!-- JS Injected -->
+                </div>
+            </div>
+        </section>
+
+        <!-- --- USER DASHBOARD VIEW --- -->
+        <section id="view-dashboard" class="view-section">
+            <div class="container py-6">
+                <div class="dashboard-layout">
+                    <aside class="dash-sidebar">
+                        <div class="mb-6 flex items-center gap-3">
+                            <img src="https://picsum.photos/seed/user/100/100" class="rounded-full" style="width: 48px; height: 48px; border-radius: 50%;">
+                            <div>
+                                <div style="font-weight: 700;">Alex Doe</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">Free Plan</div>
+                            </div>
+                        </div>
+                        <nav>
+                            <a href="#" class="dash-nav-item active"><i class="ph-bold ph-squares-four"></i> Overview</a>
+                            <a href="#" class="dash-nav-item"><i class="ph-bold ph-chat-teardrop-text"></i> Sessions</a>
+                            <a href="#" class="dash-nav-item"><i class="ph-bold ph-book-open"></i> My Courses</a>
+                            <a href="#" class="dash-nav-item"><i class="ph-bold ph-smiley"></i> Mood Tracker</a>
+                            <a href="#" class="dash-nav-item"><i class="ph-bold ph-gear"></i> Settings</a>
+                        </nav>
+                    </aside>
+                    <div class="dash-main">
+                        <div class="dash-header">
+                            <div>
+                                <h3>Good Morning, Alex!</h3>
+                                <p style="color: var(--text-muted);">You're on a 12 day streak. Keep it up!</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="app.navigate('therapists')">Book Session</button>
+                        </div>
+                        
+                        <div class="dash-grid">
+                            <div class="card">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h4>Mood Insights</h4>
+                                    <select style="padding: 4px; border-radius: 4px; border: 1px solid #ddd;">Weekly</select>
+                                </div>
+                                <!-- CSS Bar Chart -->
+                                <div class="mood-chart">
+                                    <div class="mood-col"><span class="text-muted" style="font-size: 0.7rem;">M</span><div class="mood-bar" style="height: 40%;"></div></div>
+                                    <div class="mood-col"><span class="text-muted" style="font-size: 0.7rem;">T</span><div class="mood-bar" style="height: 60%;"></div></div>
+                                    <div class="mood-col"><span class="text-muted" style="font-size: 0.7rem;">W</span><div class="mood-bar" style="height: 50%;"></div></div>
+                                    <div class="mood-col"><span class="text-muted" style="font-size: 0.7rem;">T</span><div class="mood-bar" style="height: 80%; background: var(--primary);"></div></div>
+                                    <div class="mood-col"><span class="text-muted" style="font-size: 0.7rem;">F</span><div class="mood-bar" style="height: 70%;"></div></div>
+                                    <div class="mood-col"><span class="text-muted" style="font-size: 0.7rem;">S</span><div class="mood-bar" style="height: 90%;"></div></div>
+                                    <div class="mood-col"><span class="text-muted" style="font-size: 0.7rem;">S</span><div class="mood-bar" style="height: 85%;"></div></div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <h4 class="mb-4">Upcoming</h4>
+                                <div style="border-left: 3px solid var(--primary); padding-left: 12px; margin-bottom: 16px;">
+                                    <div style="font-weight: 600;">Dr. Sarah Mitchell</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-muted);">Tomorrow, 10:00 AM</div>
+                                    <div class="badge badge-blue mt-4 inline-block">Therapy</div>
+                                </div>
+                                <div style="border-left: 3px solid var(--accent); padding-left: 12px;">
+                                    <div style="font-weight: 600;">Mindfulness 101</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-muted);">Fri, 2:00 PM</div>
+                                    <div class="badge badge-green mt-4 inline-block">Course</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 class="mb-4">AI Recommendations</h4>
+                            <div class="flex gap-4" style="overflow-x: auto;">
+                                <div class="card" style="min-width: 200px; padding: 16px;">
+                                    <div style="font-size: 1.5rem; margin-bottom: 8px;">🧘‍♀️</div>
+                                    <div style="font-weight: 600;">Evening Wind Down</div>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">10 min meditation based on your stress levels.</p>
+                                </div>
+                                <div class="card" style="min-width: 200px; padding: 16px;">
+                                    <div style="font-size: 1.5rem; margin-bottom: 8px;">📝</div>
+                                    <div style="font-weight: 600;">Journal Prompt</div>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">What are you grateful for today?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- PRICING VIEW --- -->
+        <section id="view-pricing" class="view-section">
+            <div class="container py-20 text-center">
+                <h2 class="mb-4">Invest in Your Well-being</h2>
+                <p class="text-muted mb-4">Simple, transparent pricing plans.</p>
+                <div class="grid grid-cols-3 gap-6">
+                    <!-- Starter -->
+                    <div class="pricing-card card">
+                        <h3>Starter</h3>
+                        <div class="price-tag">$19<span class="price-period">/mo</span></div>
+                        <ul class="feature-list">
+                            <li><i class="ph-fill ph-check text-success"></i> 1 Therapy Session</li>
+                            <li><i class="ph-fill ph-check text-success"></i> Mood Tracker</li>
+                            <li><i class="ph-fill ph-check text-success"></i> Community Access</li>
+                        </ul>
+                        <button class="btn btn-outline mt-4" style="width: 100%;">Choose Starter</button>
+                    </div>
+                    <!-- Professional -->
+                    <div class="pricing-card card popular">
+                        <div class="pop-badge">Most Popular</div>
+                        <h3>Professional</h3>
+                        <div class="price-tag">$49<span class="price-period">/mo</span></div>
+                        <ul class="feature-list">
+                            <li><i class="ph-fill ph-check text-success"></i> 4 Therapy Sessions</li>
+                            <li><i class="ph-fill ph-check text-success"></i> Full Course Library</li>
+                            <li><i class="ph-fill ph-check text-success"></i> AI Insights</li>
+                            <li><i class="ph-fill ph-check text-success"></i> Priority Support</li>
+                        </ul>
+                        <button class="btn btn-primary mt-4" style="width: 100%;">Choose Professional</button>
+                    </div>
+                    <!-- Family -->
+                    <div class="pricing-card card">
+                        <h3>Family</h3>
+                        <div class="price-tag">$89<span class="price-period">/mo</span></div>
+                        <ul class="feature-list">
+                            <li><i class="ph-fill ph-check text-success"></i> 5 Accounts</li>
+                            <li><i class="ph-fill ph-check text-success"></i> Unlimited Sessions</li>
+                            <li><i class="ph-fill ph-check text-success"></i> Family Therapy</li>
+                        </ul>
+                        <button class="btn btn-outline mt-4" style="width: 100%;">Choose Family</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- COMMUNITY VIEW --- -->
+        <section id="view-community" class="view-section">
+            <div class="container py-12">
+                <h1 class="text-center mb-4">Serenity Community</h1>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="mb-4">Discussion Forums</h3>
+                        <div style="margin-bottom: 16px; border-bottom: 1px solid #eee; padding-bottom: 12px;">
+                            <div style="font-weight: 600;">Dealing with anxiety at work?</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Started by @mike88 • 24 replies</div>
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <div style="font-weight: 600;">Mindfulness tips for beginners</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Started by @sarah_j • 56 replies</div>
+                        </div>
+                        <button class="btn btn-secondary">Join Discussion</button>
+                    </div>
+                    <div class="card">
+                        <h3 class="mb-4">Support Groups</h3>
+                        <div class="flex gap-4">
+                            <div class="card" style="flex: 1; background: var(--light-blue); border: none;">
+                                <i class="ph-fill ph-users-three text-primary" style="font-size: 1.5rem;"></i>
+                                <div style="font-weight: 600; margin-top: 8px;">Grief Support</div>
+                            </div>
+                            <div class="card" style="flex: 1; background: #d1fae5; border: none;">
+                                <i class="ph-fill ph-smiley-blank text-success" style="font-size: 1.5rem;"></i>
+                                <div style="font-weight: 600; margin-top: 8px;">Positivity</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- RESOURCES/FAQ VIEW --- -->
+        <section id="view-resources" class="view-section">
+            <div class="container py-12">
+                <div class="grid grid-cols-2 gap-12">
+                    <div>
+                        <h1 class="mb-4">Resources & FAQs</h1>
+                        <p class="text-muted mb-6">Guides, worksheets, and answers to common questions.</p>
+                        <div class="flex flex-col gap-4" id="faq-list">
+                            <!-- JS Injected FAQs -->
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="mb-4">Crisis Support</h3>
+                        <div class="card" style="background: #FEF2F2; border: 1px solid #FECACA;">
+                            <div style="color: #DC2626; font-weight: 700; margin-bottom: 8px;">Need immediate help?</div>
+                            <p style="font-size: 0.9rem; margin-bottom: 16px;">If you are in danger or experiencing a mental health emergency, please call 911 or visit your nearest emergency room.</p>
+                            <a href="#" class="btn btn-outline" style="border-color: #DC2626; color: #DC2626;">View Crisis Resources</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- --- FOOTER --- -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="footer-logo"><i class="ph-fill ph-heart-beat"></i> SerenitySphere</a>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Personalized Mental Wellness For Everyone. Secure, HIPAA-compliant, and designed with care.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li onclick="app.navigate('therapists')">Find Therapist</li>
+                        <li onclick="app.navigate('courses')">Courses</li>
+                        <li onclick="app.navigate('pricing')">Pricing</li>
+                        <li>For Business</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li>About Us</li>
+                        <li>Careers</li>
+                        <li>Blog</li>
+                        <li>Contact</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>hello@serenitysphere.io</li>
+                        <li>+1 (415) 555-7821</li>
+                        <li>245 Wellness Ave, SF</li>
+                    </ul>
+                    <div class="flex gap-4 mt-4">
+                        <i class="ph-fill ph-twitter-logo text-primary" style="font-size: 1.5rem; cursor: pointer;"></i>
+                        <i class="ph-fill ph-instagram-logo text-primary" style="font-size: 1.5rem; cursor: pointer;"></i>
+                        <i class="ph-fill ph-linkedin-logo text-primary" style="font-size: 1.5rem; cursor: pointer;"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-muted" style="font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 24px;">
+                &copy; 2023 SerenitySphere. All rights reserved. Privacy Policy | Terms of Service
+            </div>
+        </div>
+    </footer>
+
+    <!-- --- MODALS --- -->
+    <div id="modal-login" class="modal-overlay">
+        <div class="modal">
+            <i class="ph-bold ph-x close-modal" onclick="app.closeModal()"></i>
+            <h2 class="text-center mb-4">Welcome Back</h2>
+            <form onsubmit="event.preventDefault(); app.handleLogin();">
+                <div class="input-field-group">
+                    <label style="font-size: 0.85rem; font-weight: 600;">Email</label>
+                    <input type="email" class="input-field" placeholder="you@example.com" required>
+                </div>
+                <div class="input-field-group">
+                    <label style="font-size: 0.85rem; font-weight: 600;">Password</label>
+                    <input type="password" class="input-field" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                <div class="text-center mt-4" style="font-size: 0.9rem;">
+                    <a href="#" class="text-primary">Forgot password?</a>
+                </div>
+            </form>
+            <div class="flex items-center gap-2 mt-4">
+                <div style="height: 1px; background: #ddd; flex: 1;"></div>
+                <span style="color: #999; font-size: 0.8rem;">OR</span>
+                <div style="height: 1px; background: #ddd; flex: 1;"></div>
+            </div>
+            <button class="btn btn-outline mt-4" style="width: 100%;" onclick="app.showToast('Google Login simulated')">
+                <i class="ph-bold ph-google-logo"></i> Continue with Google
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="ph-fill ph-check-circle" style="color: var(--success); font-size: 1.5rem;"></i>
+        <span id="toast-msg">Success</span>
+    </div>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script>
+        const app = {
+            state: {
+                currentView: 'home',
+                therapists: [],
+                courses: [],
+                testimonials: [],
+                faqs: []
+            },
+
+            init() {
+                this.generateData();
+                this.renderHome();
+                this.renderTherapists();
+                this.renderCourses();
+                this.renderResources();
+            },
+
+            // --- DATA GENERATION ---
+            generateData() {
+                // Therapists
+                const specs = ['Anxiety', 'Depression', 'Trauma', 'Relationships', 'Career Coaching', 'LGBTQ+'];
+                for (let i = 1; i <= 12; i++) {
+                    this.state.therapists.push({
+                        id: i,
+                        name: `Dr. ${['Emily Carter', 'Michael Lee', 'Sarah Mitchell', 'James Chen', 'Anita Patel', 'Robert Fox', 'Lisa Wong', 'David Kim', 'Sophia Garcia', 'Chris Taylor', 'Emma Davis', 'Mark Johnson'][i-1]}`,
+                        spec: specs[i % specs.length],
+                        rating: (4 + Math.random()).toFixed(1),
+                        reviews: Math.floor(Math.random() * 200) + 50,
+                        price: Math.floor(Math.random() * 50) + 100,
+                        image: `https://picsum.photos/seed/therapist${i}/300/300`
+                    });
+                }
+
+                // Courses
+                const cats = ['Mental Health', 'Mindfulness', 'Stress', 'Sleep'];
+                for (let i = 1; i <= 24; i++) {
+                    this.state.courses.push({
+                        id: i,
+                        title: `Mastering ${cats[i % 4]}: A Comprehensive Guide`,
+                        instructor: `Expert ${i}`,
+                        duration: `${Math.floor(Math.random() * 5) + 1}h ${Math.floor(Math.random() * 59)}m`,
+                        price: Math.random() > 0.5 ? '$49.99' : 'Free',
+                        category: cats[i % 4],
+                        image: `https://picsum.photos/seed/course${i}/300/200`
+                    });
+                }
+
+                // Testimonials
+                for(let i=1; i<=12; i++) {
+                    this.state.testimonials.push({
+                        text: "SerenitySphere changed my life. The AI matching found me the perfect therapist within minutes.",
+                        author: `User ${i}`,
+                        role: "Verified Member",
+                        image: `https://picsum.photos/seed/user${i}/50/50`
+                    });
+                }
+
+                // FAQs
+                const q = ["How does therapy work?", "Is it confidential?", "How do I cancel?", "What payment methods?"];
+                for(let i=0; i<20; i++) {
+                    this.state.faqs.push({
+                        q: q[i % q.length] + ` (Question ${i+1})`,
+                        a: "We provide a secure, HIPAA-compliant platform ensuring your privacy and data security at all times."
+                    });
+                }
+            },
+
+            // --- NAVIGATION ---
+            navigate(viewId) {
+                // Hide all views
+                document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+                // Show target view
+                const target = document.getElementById(`view-${viewId}`);
+                if (target) {
+                    target.classList.add('active');
+                    window.scrollTo(0, 0);
+                }
+                
+                // Update Nav Active State
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                // Simple logic to highlight nav link based on view name
+                const navLink = document.querySelector(`.nav-link[onclick*="${viewId}"]`);
+                if (navLink) navLink.classList.add('active');
+            },
+
+            toggleMobileMenu() {
+                const nav = document.querySelector('.nav-links');
+                if (nav.style.display === 'flex') {
+                    nav.style.display = 'none';
+                } else {
+                    nav.style.display = 'flex';
+                    nav.style.flexDirection = 'column';
+                    nav.style.position = 'absolute';
+                    nav.style.top = '80px';
+                    nav.style.left = '0';
+                    nav.style.width = '100%';
+                    nav.style.background = 'white';
+                    nav.style.padding = '20px';
+                    nav.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                }
+            },
+
+            // --- RENDER FUNCTIONS ---
+            renderHome() {
+                // Render 3 courses
+                const courseContainer = document.getElementById('home-courses-grid');
+                courseContainer.innerHTML = this.state.courses.slice(0, 3).map(c => `
+                    <div class="course-card card" onclick="app.showToast('Opening Course...')">
+                        <div class="course-thumb"><img src="${c.image}" alt="${c.title}"></div>
+                        <div class="course-body">
+                            <div class="course-cat">${c.category}</div>
+                            <div class="course-title">${c.title}</div>
+                            <div class="course-footer">
+                                <span style="font-size:0.85rem; color:var(--text-muted);">${c.instructor}</span>
+                                <span class="price">${c.price}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Render 2 Testimonials
+                const testContainer = document.getElementById('home-testimonials-grid');
+                testContainer.innerHTML = this.state.testimonials.slice(0, 2).map(t => `
+                    <div class="card flex gap-4 items-center">
+                        <img src="${t.image}" style="width:60px; height:60px; border-radius:50%;">
+                        <div>
+                            <p style="font-style: italic; margin-bottom: 8px;">"${t.text}"</p>
+                            <div style="font-weight: 700;">${t.author}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">${t.role}</div>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            renderTherapists() {
+                const grid = document.getElementById('therapist-grid');
+                grid.innerHTML = this.state.therapists.map(t => `
+                    <div class="therapist-card card">
+                        <img src="${t.image}" class="therapist-img">
+                        <div class="therapist-body">
+                            <div class="therapist-name">${t.name}</div>
+                            <div class="therapist-spec">${t.spec}</div>
+                            <div class="therapist-meta">
+                                <span class="rating"><i class="ph-fill ph-star"></i> ${t.rating}</span>
+                                <span>(${t.reviews} reviews)</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-auto">
+                                <span style="font-weight: 700;">$${t.price}/hr</span>
+                                <button onclick="app.viewTherapist(${t.id})" class="btn btn-outline" style="padding: 8px 16px;">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            renderCourses() {
+                const grid = document.getElementById('courses-grid');
+                grid.innerHTML = this.state.courses.map(c => `
+                    <div class="course-card card" onclick="app.showToast('Course Details View')">
+                        <div class="course-thumb"><img src="${c.image}" alt="${c.title}"></div>
+                        <div class="course-body">
+                            <div class="course-cat">${c.category}</div>
+                            <div class="course-title">${c.title}</div>
+                            <div class="flex items-center gap-2 text-muted" style="font-size: 0.8rem; margin-bottom: 12px;">
+                                <i class="ph-fill ph-clock"></i> ${c.duration}
+                            </div>
+                            <div class="course-footer">
+                                <span class="price">${c.price}</span>
+                                <button class="btn btn-secondary" style="padding: 6px 12px;">Enroll</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            renderResources() {
+                const faqContainer = document.getElementById('faq-list');
+                faqContainer.innerHTML = this.state.faqs.slice(0, 6).map(f => `
+                    <div class="card" style="padding: 16px;">
+                        <div style="font-weight: 600; margin-bottom: 4px;">${f.q}</div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted);">${f.a}</div>
+                    </div>
+                `).join('');
+            },
+
+            // --- INTERACTIONS ---
+            viewTherapist(id) {
+                const t = this.state.therapists.find(x => x.id === id);
+                if (!t) return;
+
+                const content = document.getElementById('therapist-detail-content');
+                content.innerHTML = `
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <img src="${t.image}" style="width: 200px; height: 200px; object-fit: cover; border-radius: var(--radius-md);">
+                        <div style="flex:1;">
+                            <h2>${t.name}</h2>
+                            <div class="text-primary" style="font-weight: 600; margin-bottom: 12px;">${t.spec} Specialist</div>
+                            <div class="flex gap-4 mb-4">
+                                <span class="badge badge-green"><i class="ph-fill ph-star"></i> ${t.rating}</span>
+                                <span class="badge badge-blue">$${t.price}/hr</span>
+                            </div>
+                            <p style="color: var(--text-muted); margin-bottom: 24px;">
+                                Dr. ${t.name.split(' ')[1]} is a licensed professional with over 10 years of experience in ${t.spec}. 
+                                They utilize a compassionate, evidence-based approach tailored to your unique needs.
+                            </p>
+                            <button onclick="app.startBooking(${t.id})" class="btn btn-primary">Book Appointment</button>
+                        </div>
+                    </div>
+                `;
+                this.navigate('therapist-detail');
+            },
+
+            startBooking(therapistId) {
+                // Reset booking wizard
+                document.getElementById('booking-step-1').classList.remove('hidden');
+                document.getElementById('booking-step-2').classList.add('hidden');
+                this.navigate('booking');
+            },
+
+            bookingSelectType(el, type) {
+                document.querySelectorAll('#booking-step-1 .card').forEach(c => {
+                    c.style.border = '1px solid rgba(0,0,0,0.05)';
+                    c.style.background = 'white';
+                });
+                el.style.border = '2px solid var(--primary)';
+                el.style.background = 'var(--light-blue)';
+                
+                setTimeout(() => {
+                    document.getElementById('booking-step-1').classList.add('hidden');
+                    document.getElementById('booking-step-2').classList.remove('hidden');
+                }, 300);
+            },
+
+            confirmBooking() {
+                this.showToast('Booking Confirmed! Check email.');
+                setTimeout(() => this.navigate('dashboard'), 1500);
+            },
+
+            startMatching() {
+                this.showToast('AI Analyzing your profile...');
+                setTimeout(() => {
+                    this.showToast('Match found! Dr. Sarah Mitchell (98% compatible)');
+                    this.navigate('therapists');
+                }, 2000);
+            },
+
+            playDemo() {
+                this.showToast('Playing Demo Video...');
+            },
+
+            // --- MODALS & UTILS ---
+            openModal(id) {
+                document.getElementById(`modal-${id}`).classList.add('open');
+            },
+
+            closeModal() {
+                document.querySelectorAll('.modal-overlay').forEach(el => el.classList.remove('open'));
+            },
+
+            handleLogin() {
+                this.closeModal();
+                this.showToast('Login Successful');
+                this.navigate('dashboard');
+            },
+
+            showToast(msg) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-msg').innerText = msg;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+        };
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+    </script>
+</body>
+</html>
